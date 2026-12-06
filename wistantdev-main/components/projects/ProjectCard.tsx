@@ -36,14 +36,16 @@ export function ProjectCard({
         className="relative h-full bg-card hover:bg-accent/5 rounded-xl border border-border overflow-hidden cursor-pointer transition-all duration-300 hover:border-primary/50 hover:shadow-lg flex flex-col"
       >
         {/* Image Section with "Fondu" Effect */}
-        <div className="relative w-full aspect-video overflow-hidden bg-gradient-to-br from-primary/10 via-card to-cyan-500/10">
+        <div className="relative w-full h-56 md:h-64 overflow-hidden bg-gradient-to-br from-primary/10 via-card to-cyan-500/10">
           {project.imageUrl && (
             <>
-              <Image
+                <Image
                 src={project.imageUrl}
                 alt={`${project.title} website homepage screenshot`}
                 fill
+                priority={index === 0}
                 loading={index === 0 ? "eager" : "lazy"}
+                quality={75}
                 sizes={project.featured
                   ? "(min-width: 1024px) 66vw, 100vw"
                   : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}

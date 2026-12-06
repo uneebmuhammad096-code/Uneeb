@@ -87,7 +87,7 @@ export default function BlogExplorer() {
             category: form.category,
             author: "Muhammad Uneeb",
             publishedAt: editing?.publishedAt || now,
-            image: form.image.trim() || "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85",
+            image: form.image.trim() || "/blog/wordpress-elementor-speed-guide.webp",
             imageAlt: form.imageAlt.trim() || `${form.title} featured article`,
             tags: [form.category],
             readingTime: Math.max(1, Math.ceil(form.content.split(/\s+/).length / 220)),
@@ -111,7 +111,6 @@ export default function BlogExplorer() {
                         <h1 className="mb-4 text-4xl font-bold text-text-primary md:text-6xl title3">The Journal</h1>
                         <p className="max-w-2xl text-base text-text-secondary md:text-lg title1">Practical insights on WordPress development, web development, UI/UX design, technical SEO, AI tools and brand design.</p>
                     </div>
-                    <Button onClick={openNew} className="w-fit"><Plus className="mr-2 h-4 w-4" />New article</Button>
                 </div>
 
                 {featuredPost && (
@@ -145,7 +144,6 @@ export default function BlogExplorer() {
                         <select value={sort} onChange={event => setSort(event.target.value)} className="h-9 rounded-md border border-input bg-background px-2 text-sm text-text-primary" aria-label="Sort articles">
                             <option value="latest">Latest</option><option value="oldest">Oldest</option><option value="featured">Featured</option>
                         </select>
-                        <button onClick={() => setShowArchived(value => !value)} className={`rounded-md border px-3 py-2 text-sm ${showArchived ? "border-primary text-primary" : "border-input text-text-secondary"}`}>{showArchived ? "Archived" : "Manage"}</button>
                     </div>
                 </div>
 

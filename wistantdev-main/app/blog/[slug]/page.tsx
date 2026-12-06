@@ -8,6 +8,8 @@ import {Badge} from '@/components/ui/badge';
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {blogPosts} from '@/lib/blogData';
 import {siteUrl} from '@/lib/siteConfig';
+import BlogPostActions from '@/components/blog/BlogPostActions';
+import BlogRelatedPosts from '@/components/blog/BlogRelatedPosts';
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -79,6 +81,9 @@ const BlogPostPage = async ({params}: Props) => {
 
     const postUrl = `${siteUrl}/blog/${post.slug}`;
     const imageUrl = new URL(post.image || '/og-image.png', siteUrl).toString();
+    const headings = [...post.content.matchAll(/<h2>(.*?)<\/h2>/g)].map(([, title], index) => ({title, id: `section-${index + 1}`}));
+    const articleContent = post.content.replace(/<h2>(.*?)<\/h2>/g, (_match, title, index) => `<h2 id="section-${index + 1}">${title}</h2>`);
+    const related = [...blogPosts.filter(item => item.id !== post.id && item.category === post.category), ...blogPosts.filter(item => item.id !== post.id && item.category !== post.category).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))].slice(0, 3);
 
     const jsonLd: object = {
         '@context': 'https://schema.org',
@@ -113,7 +118,7 @@ const BlogPostPage = async ({params}: Props) => {
               type="application/ld+json"
               dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")}}
           />
-      <section className="py-20 bg-background min-h-screen">
+      <section style={{scrollBehavior: 'smooth'}} className="py-20 bg-background min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             <div className="lg:col-span-3">
@@ -148,10 +153,9 @@ const BlogPostPage = async ({params}: Props) => {
                   <Badge variant="secondary" className="text-xs">{post.category}</Badge>
               </div>
 
-                <div
-                className="prose prose-invert max-w-none text-text-secondary leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
+                <BlogPostActions postUrl={postUrl} />
+                {headings.length > 0 && <nav aria-label="Table of contents" className="my-8 rounded-xl border border-border-light bg-card p-5 lg:hidden"><h2 className="mb-3 font-bold text-text-primary">In this article</h2><ol className="list-decimal space-y-2 pl-5 text-text-secondary">{headings.map(item => <li key={item.id}><a className="hover:text-primary focus-visible:outline focus-visible:outline-2" href={`#${item.id}`}>{item.title}</a></li>)}</ol></nav>}
+                <div className="prose prose-invert max-w-none text-text-secondary leading-relaxed" dangerouslySetInnerHTML={{ __html: articleContent }} />
 
               {post.tags && post.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-10 border-t border-border pt-6">
@@ -174,20 +178,11 @@ const BlogPostPage = async ({params}: Props) => {
                 </CardContent>
               </Card>
 
-              <div className="mt-10">
-                  <h2 className="mb-5 text-2xl font-bold text-text-primary">Continue reading</h2>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                      {blogPosts.filter(item => item.id !== post.id).slice(0, 2).map(item => (
-                          <Link key={item.id} href={`/blog/${item.slug}`} className="group rounded-xl border border-border-light bg-gradient-card p-5 transition-colors hover:border-primary/50">
-                              <span className="mb-2 block text-xs font-semibold text-primary">{item.category}</span>
-                              <span className="font-semibold leading-snug text-text-primary group-hover:text-primary">{item.title}</span>
-                          </Link>
-                      ))}
-                  </div>
-              </div>
+                <div className="mt-10 rounded-2xl border border-border-light bg-gradient-card p-7"><h2 className="mb-2 text-2xl font-bold text-text-primary">Need help with your WordPress website?</h2><p className="mb-5 text-text-secondary">Let’s discuss how to improve your website.</p><Link href="/contact" className="inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2">Let&apos;s Talk</Link></div>
+                <BlogRelatedPosts posts={related} />
             </div>
             <div className="lg:col-span-1">
-                {/* Le composant de la table des matières reste ici */}
+                {headings.length > 0 && <nav aria-label="Table of contents" className="sticky top-8 hidden rounded-xl border border-border-light bg-card p-5 lg:block"><h2 className="mb-3 font-bold text-text-primary">In this article</h2><ol className="list-decimal space-y-3 pl-5 text-sm text-text-secondary">{headings.map(item => <li key={item.id}><a className="hover:text-primary focus-visible:outline focus-visible:outline-2" href={`#${item.id}`}>{item.title}</a></li>)}</ol></nav>}
             </div>
           </div>
         </div>

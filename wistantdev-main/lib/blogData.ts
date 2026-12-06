@@ -18,6 +18,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+    // TODO: replace with my own Elementor project screenshot.
     {
         id: 1,
         slug: 'wordpress-elementor-speed-guide',
@@ -29,13 +30,14 @@ export const blogPosts: BlogPost[] = [
         category: 'WordPress Development',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-11-19',
-        image: 'https://images.unsplash.com/photo-1432888622747-4e2aa8b4a5c7?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/wordpress-elementor-speed-guide.webp',
         imageAlt: 'WordPress developer optimizing a website on a laptop',
         tags: ['WordPress', 'Elementor', 'Performance', 'Core Web Vitals'],
         readingTime: 8,
         featured: true,
         status: 'published',
     },
+    // TODO: replace with my own responsive development project screenshot.
     {
         id: 2,
         slug: 'responsive-web-development-checklist',
@@ -47,13 +49,14 @@ export const blogPosts: BlogPost[] = [
         category: 'Web Development',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-11-16',
-        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/responsive-web-development-checklist.webp',
         imageAlt: 'Responsive web development code displayed on a desktop monitor',
         tags: ['Responsive Design', 'CSS', 'Frontend', 'Accessibility'],
         readingTime: 7,
         featured: true,
         status: 'published',
     },
+    // TODO: replace with my own accessible UI/UX project screenshot.
     {
         id: 3,
         slug: 'uiux-accessible-user-experience',
@@ -65,13 +68,14 @@ export const blogPosts: BlogPost[] = [
         category: 'UI/UX Design',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-11-12',
-        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/uiux-accessible-user-experience.webp',
         imageAlt: 'UI UX wireframes and color studies arranged on a design desk',
         tags: ['UI/UX', 'Accessibility', 'Wireframes', 'Microcopy'],
         readingTime: 8,
         featured: false,
         status: 'published',
     },
+    // TODO: replace with my own technical SEO project screenshot.
     {
         id: 4,
         slug: 'technical-seo-core-web-vitals',
@@ -83,13 +87,14 @@ export const blogPosts: BlogPost[] = [
         category: 'Technical SEO',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-11-08',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/technical-seo-core-web-vitals.webp',
         imageAlt: 'Technical SEO analytics dashboard with website performance metrics',
         tags: ['Technical SEO', 'Core Web Vitals', 'Schema', 'Internal Links'],
         readingTime: 9,
         featured: true,
         status: 'published',
     },
+    // TODO: replace with my own AI web design workflow screenshot.
     {
         id: 5,
         slug: 'ai-tools-productive-web-design-workflow',
@@ -101,13 +106,14 @@ export const blogPosts: BlogPost[] = [
         category: 'AI & Tools',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-11-04',
-        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/ai-tools-productive-web-design-workflow.webp',
         imageAlt: 'AI assistant interface used in a professional web design workflow',
         tags: ['AI', 'Automation', 'Web Design', 'Development Tools'],
         readingTime: 7,
         featured: false,
         status: 'published',
     },
+    // TODO: replace with my own brand identity project screenshot.
     {
         id: 6,
         slug: 'brand-identity-design-system',
@@ -119,7 +125,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Design & Branding',
         author: 'Muhammad Uneeb',
         publishedAt: '2026-10-31',
-        image: 'https://images.unsplash.com/photo-1561070791-36c11767b26a?auto=format&fit=crop&w=1600&q=85',
+        image: '/blog/brand-identity-design-system.webp',
         imageAlt: 'Brand identity color palette and typography design system',
         tags: ['Brand Identity', 'Design Systems', 'Typography', 'Visual Design'],
         readingTime: 8,
