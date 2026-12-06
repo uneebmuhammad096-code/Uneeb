@@ -87,7 +87,7 @@ export default function BlogExplorer() {
             category: form.category,
             author: "Muhammad Uneeb",
             publishedAt: editing?.publishedAt || now,
-            image: form.image.trim() || "/blog/wordpress-elementor-speed-guide.webp",
+            image: form.image.trim() || "/blog/wordpress-website-migration-checklist.webp",
             imageAlt: form.imageAlt.trim() || `${form.title} featured article`,
             tags: [form.category],
             readingTime: Math.max(1, Math.ceil(form.content.split(/\s+/).length / 220)),

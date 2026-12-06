@@ -10,6 +10,7 @@ import {blogPosts} from '@/lib/blogData';
 import {siteUrl} from '@/lib/siteConfig';
 import BlogPostActions from '@/components/blog/BlogPostActions';
 import BlogRelatedPosts from '@/components/blog/BlogRelatedPosts';
+import BlogTableOfContents from '@/components/blog/BlogTableOfContents';
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -83,7 +84,8 @@ const BlogPostPage = async ({params}: Props) => {
     const imageUrl = new URL(post.image || '/og-image.png', siteUrl).toString();
     const headings = [...post.content.matchAll(/<h2>(.*?)<\/h2>/g)].map(([, title], index) => ({title, id: `section-${index + 1}`}));
     const articleContent = post.content.replace(/<h2>(.*?)<\/h2>/g, (_match, title, index) => `<h2 id="section-${index + 1}">${title}</h2>`);
-    const related = [...blogPosts.filter(item => item.id !== post.id && item.category === post.category), ...blogPosts.filter(item => item.id !== post.id && item.category !== post.category).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))].slice(0, 3);
+    const byLatest = (a: typeof post, b: typeof post) => b.publishedAt.localeCompare(a.publishedAt);
+    const related = [...blogPosts.filter(item => item.id !== post.id && item.category === post.category).sort(byLatest), ...blogPosts.filter(item => item.id !== post.id && item.category !== post.category).sort(byLatest)].slice(0, 3);
 
     const jsonLd: object = {
         '@context': 'https://schema.org',
@@ -118,7 +120,7 @@ const BlogPostPage = async ({params}: Props) => {
               type="application/ld+json"
               dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")}}
           />
-      <section style={{scrollBehavior: 'smooth'}} className="py-20 bg-background min-h-screen">
+      <section className="py-20 bg-background min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             <div className="lg:col-span-3">
@@ -154,7 +156,7 @@ const BlogPostPage = async ({params}: Props) => {
               </div>
 
                 <BlogPostActions postUrl={postUrl} />
-                {headings.length > 0 && <nav aria-label="Table of contents" className="my-8 rounded-xl border border-border-light bg-card p-5 lg:hidden"><h2 className="mb-3 font-bold text-text-primary">In this article</h2><ol className="list-decimal space-y-2 pl-5 text-text-secondary">{headings.map(item => <li key={item.id}><a className="hover:text-primary focus-visible:outline focus-visible:outline-2" href={`#${item.id}`}>{item.title}</a></li>)}</ol></nav>}
+                <BlogTableOfContents headings={headings} />
                 <div className="prose prose-invert max-w-none text-text-secondary leading-relaxed" dangerouslySetInnerHTML={{ __html: articleContent }} />
 
               {post.tags && post.tags.length > 0 && (
@@ -182,7 +184,7 @@ const BlogPostPage = async ({params}: Props) => {
                 <BlogRelatedPosts posts={related} />
             </div>
             <div className="lg:col-span-1">
-                {headings.length > 0 && <nav aria-label="Table of contents" className="sticky top-8 hidden rounded-xl border border-border-light bg-card p-5 lg:block"><h2 className="mb-3 font-bold text-text-primary">In this article</h2><ol className="list-decimal space-y-3 pl-5 text-sm text-text-secondary">{headings.map(item => <li key={item.id}><a className="hover:text-primary focus-visible:outline focus-visible:outline-2" href={`#${item.id}`}>{item.title}</a></li>)}</ol></nav>}
+                <BlogTableOfContents headings={headings} desktop />
             </div>
           </div>
         </div>
